@@ -1,0 +1,22 @@
+# Cross-Chain Stablecoin Transfer Risk Analyzer
+# 
+# This is a pure frontend application (HTML5 + CSS3 + Vanilla JavaScript).
+# No Python/Node.js runtime dependencies required.
+#
+# Optional: For local development server only
+# python3 -m http.server 8000
+# or
+# npm install -g http-server
+#
+# Browser requirements:
+# - Chrome/Edge 88+
+# - Firefox 87+
+# - Safari 14+
+#
+# No external JavaScript libraries required.
+# All functionality implemented in vanilla JavaScript.
+
+# Development only (optional)
+# For serving locally:
+# python3 >= 3.7 (built-in http.server)
+# OR Node.js >= 14 with http-server

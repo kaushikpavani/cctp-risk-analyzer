@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross-Chain Stablecoin Transfer Risk Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>CCTP Risk Analyzer</h1>
+    <p>Cross-Chain Stablecoin Bridge Security, Liquidity & Routing</p>
+  </div>
+
+  <div class="container">
+    <!-- Left Panel: Scenario Selection & Transfer Controls -->
+    <div class="panel left-panel">
+      <div class="panel-title">Scenario & Transfer</div>
+      <div class="panel-content">
+        <div class="scenario-selector">
+          <label for="scenario-selector">Select Scenario</label>
+          <select id="scenario-selector" class="select-field">
+            <option value="retail_small">Small Retail Transfer</option>
+            <option value="protocol_medium">Medium DeFi Protocol Transfer</option>
+            <option value="institutional_large">Large Institutional Transfer</option>
+            <option value="liquidity_crisis">Bridge Liquidity Crisis</option>
+            <option value="post_exploit">Post-Exploit Scenario (deBridge Hack)</option>
+          </select>
+        </div>
+
+        <div id="scenario-details"></div>
+
+        <form id="transfer-form"></form>
+      </div>
+    </div>
+
+    <!-- Center Panel: Liquidity Analysis & Market Share -->
+    <div class="panel center-panel">
+      <div class="panel-title">Liquidity Analysis</div>
+      <div id="scenario-details"></div>
+      <div id="liquidity-heatmap"></div>
+      <div id="market-share"></div>
+    </div>
+
+    <!-- Right Panel: Bridge Metrics & Route Recommendations -->
+    <div class="panel right-panel">
+      <div class="panel-title">Bridge & Route Analysis</div>
+      <div id="bridge-metrics"></div>
+      <div id="route-recommendations"></div>
+      <div id="liquidity-impact"></div>
+    </div>
+  </div>
+
+  <!-- Script Imports -->
+  <script src="pool-simulator.js"></script>
+  <script src="risk-analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

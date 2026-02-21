@@ -1,0 +1,138 @@
+{
+  "scenarios": [
+    {
+      "id": "retail_small",
+      "name": "Small Retail Transfer",
+      "description": "User wants to move $1,000 USDC from Polygon to Arbitrum - prioritizes low fees over security",
+      "amount": 1000,
+      "sourceChain": "Polygon",
+      "destinationChain": "Arbitrum",
+      "riskTolerance": 0.7,
+      "insight": "For small amounts, fee difference dominates. Stargate might be faster than CCTP despite slightly higher fee.",
+      "expectedOutcome": "Multiple bridges viable; recommend cheapest option"
+    },
+    {
+      "id": "protocol_medium",
+      "name": "Medium DeFi Protocol Transfer",
+      "description": "$100,000 USDC from Ethereum mainnet to Optimism - protocol prioritizes security + speed",
+      "amount": 100000,
+      "sourceChain": "Ethereum",
+      "destinationChain": "Optimism",
+      "riskTolerance": 0.4,
+      "insight": "CCTP (Circle official) preferred for security, but check liquidity. Wormhole offers strong audit history.",
+      "expectedOutcome": "CCTP recommended (low risk), Wormhole secondary option"
+    },
+    {
+      "id": "institutional_large",
+      "name": "Large Institutional Transfer",
+      "description": "$5,000,000 USDC from Polygon to Base - massive amount, liquidity fragmentation critical",
+      "amount": 5000000,
+      "sourceChain": "Polygon",
+      "destinationChain": "Base",
+      "riskTolerance": 0.35,
+      "insight": "Single bridge may deplete pool, causing slippage cascade. Recommend split: 60% CCTP + 40% Stargate.",
+      "expectedOutcome": "System suggests split to minimize total slippage and concentration risk"
+    },
+    {
+      "id": "liquidity_crisis",
+      "name": "Bridge Liquidity Crisis",
+      "description": "Simulate $20,000,000 outflow from Polygon pool in 1 hour - shows cascade effects",
+      "amount": 20000000,
+      "sourceChain": "Polygon",
+      "destinationChain": "Base",
+      "riskTolerance": 0.8,
+      "insight": "Sudden large transfers deplete liquidity, increase slippage for subsequent users. Shows why diversity matters.",
+      "expectedOutcome": "Slippage increases from 0.2% (first transfer) to 2%+ (later transfers). Other bridges absorb overflow."
+    },
+    {
+      "id": "post_exploit",
+      "name": "Post-Exploit Scenario (deBridge Hack)",
+      "description": "Simulate user flight from deBridge after security incident - watch ecosystem response",
+      "amount": 10000000,
+      "sourceChain": "Arbitrum",
+      "destinationChain": "Ethereum",
+      "riskTolerance": 0.25,
+      "insight": "Trust collapse forces users to safer bridges. CCTP sees inflow surge. Fee volatility spikes.",
+      "expectedOutcome": "deBridge shows critical risk rating. Users migrate to Wormhole/CCTP. Fees increase on migration bridges."
+    }
+  ],
+  "bridges": [
+    {
+      "name": "Circle CCTP",
+      "trustScore": 0.92,
+      "auditCount": 3,
+      "incidents": 0,
+      "baseFee": 0.01,
+      "status": "Verified",
+      "description": "Official Circle bridge. Highest trust, native minting mechanism. Best for security-first use cases."
+    },
+    {
+      "name": "Stargate Finance",
+      "trustScore": 0.78,
+      "auditCount": 2,
+      "incidents": 0,
+      "baseFee": 0.05,
+      "status": "Verified",
+      "description": "Liquidity-based bridge with AMM. Strong audit history, mature platform. Good for medium transfers."
+    },
+    {
+      "name": "Wormhole",
+      "trustScore": 0.75,
+      "auditCount": 3,
+      "incidents": 1,
+      "baseFee": 0.08,
+      "status": "Standard",
+      "description": "Multi-chain bridge with light client. Multiple audits but past security incident. Recovering trust."
+    },
+    {
+      "name": "Axelar",
+      "trustScore": 0.68,
+      "auditCount": 2,
+      "incidents": 0,
+      "baseFee": 0.1,
+      "status": "Standard",
+      "description": "Permissionless cross-chain protocol. Newer platform, solid architecture, but less battle-tested."
+    },
+    {
+      "name": "deBridge",
+      "trustScore": 0.55,
+      "auditCount": 1,
+      "incidents": 1,
+      "baseFee": 0.25,
+      "status": "Caution",
+      "description": "Permissionless bridge infrastructure. Single audit, historical exploit. Higher risk but developing."
+    }
+  ],
+  "chains": [
+    {
+      "name": "Ethereum",
+      "symbol": "ETH",
+      "liquidity": 150000000,
+      "status": "Primary"
+    },
+    {
+      "name": "Polygon",
+      "symbol": "MATIC",
+      "liquidity": 50000000,
+      "status": "Secondary"
+    },
+    {
+      "name": "Arbitrum",
+      "symbol": "ARB",
+      "liquidity": 40000000,
+      "status": "Secondary"
+    },
+    {
+      "name": "Optimism",
+      "symbol": "OP",
+      "liquidity": 35000000,
+      "status": "Secondary"
+    },
+    {
+      "name": "Base",
+      "symbol": "BASE",
+      "liquidity": 25000000,
+      "status": "Emerging"
+    }
+  ]
+}

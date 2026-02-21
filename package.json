@@ -1,0 +1,22 @@
+{
+  "name": "cctp-risk-analyzer",
+  "version": "1.0.0",
+  "description": "Cross-Chain Stablecoin Transfer Risk Analyzer - evaluate bridge security, liquidity, and routing for USDC transfers across Polygon, Arbitrum, Optimism, and Base.",
+  "main": "index.html",
+  "keywords": [
+    "stablecoin",
+    "cross-chain",
+    "bridges",
+    "risk-analysis",
+    "liquidity",
+    "USDC",
+    "blockchain",
+    "DeFi"
+  ],
+  "author": "Kaushik",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kaushikpavani/cctp-risk-analyzer.git"
+  }
+}
